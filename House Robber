@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        int n=nums.size();
+        if(n==1) return nums[0];     
+        if(n==2) return max(nums[0],nums[1]);
+        vector<int> dp(n);    //dp mein basically sara jodd kr final ans banana hai toh we'll store joh ans abhi tk hume milta jaa raha hai
+        dp[0]=nums[0];    //base cases define kr do pehle so as to start working out other cases
+        dp[1]= max(nums[0],nums[1]);
+        for(int i=2;i<n;i++){
+            dp[i]=max(nums[i]+dp[i-2],dp[i-1]);    //aap har ghar pr check kr rhe ho ki iss ghar ko rob krna h ya nahi toh we keep storing the max money we have earned between 0 to i at every i
+        }
+        return dp[n-1];   //last element would be the final ans
+    }
+};

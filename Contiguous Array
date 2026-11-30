@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int findMaxLength(vector<int>& nums) {
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]==0){
+                nums[i]=-1;    //so that prefix nikalte wakt hume pata lage ki woh particular sequence kaha tk jaa paa raha hai
+            }
+        }
+        vector<int> prefix(nums.size());
+        unordered_map<int,int> index;   //used to store the latest used index(overwrite)
+        prefix[0]=nums[0];
+        index[prefix[0]]=0;
+        for(int i=1;i<nums.size();i++){
+            prefix[i]=prefix[i-1]+nums[i];   //prefix sum 
+            index[prefix[i]]=i;
+        }
+        int ans=0;
+        for(int i=0;i<nums.size();i++){
+            if(prefix[i]==0){    //agar prefix 0 hai mtlb waha tk no. of 1s and 0s equal ho gye hai 
+                ans=max(ans, i+1);
+            }
+            ans= max(ans, abs(i-index[prefix[i]]));    //if two elements have same value in prefix sum toh unke bich ka diff would be 0 ie equal no. of 0s and 1s 
+        }
+        return ans;
+    }
+};
